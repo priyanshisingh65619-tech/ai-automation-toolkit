@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Idea Generator</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f9;
+  margin: 0;
+  padding: 20px;
+  color: #222;
+}
+.container {
+  max-width: 600px;
+  margin: 30px auto;
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px #0001;
+}
+h1 { text-align: center; color: #d92323; }
+p { line-height: 1.5; }
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+input, select, button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+button {
+  background: #e62117;
+  color: white;
+  border: none;
+  font-weight: bold;
+  margin-top: 22px;
+  cursor: pointer;
+}
+button:hover { background: #b91c13; }
+#results {
+  margin-top: 22px;
+  line-height: 1.7;
+}
+.idea {
+  background: #fff2f1;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎬 YouTube Idea Generator</h1>
+  <p>Generate simple video ideas for your next YouTube upload.</p>
+
+  <label for="niche">Choose your channel niche</label>
+  <select id="niche">
+    <option>Education</option>
+    <option>Technology</option>
+    <option>AI Tools</option>
+    <option>Beauty</option>
+    <option>Entertainment</option>
+    <option>Storytelling</option>
+    <option>Food</option>
+    <option>Gaming</option>
+  </select>
+
+  <label for="audience">Your target audience</label>
+  <input id="audience" placeholder="Example: Students, beginners, teenagers">
+
+  <label for="language">Video language</label>
+  <select id="language">
+    <option>Hindi</option>
+    <option>English</option>
+    <option>Hinglish</option>
+  </select>
+
+  <button onclick="generateIdeas()">Generate Ideas</button>
+
+  <div id="results"></div>
+</div>
+
+<script>
+function generateIdeas() {
+  const niche = document.getElementById("niche").value;
+  const audience =
+    document.getElementById("audience").value.trim() || "beginners";
+  const language = document.getElementById("language").value;
+
+  const topics = [
+    "5 Things You Should Know About",
+    "A Beginner's Guide to",
+    "Common Mistakes People Make in",
+    "How to Get Started With",
+    "7 Useful Tips for"
+  ];
+
+  const ideas = [
+    `${topics[0]} ${niche}`,
+    `${topics[1]} ${niche}`,
+    `${topics[2]} ${niche}`,
+    `${topics[3]} ${niche}`,
+    `${topics[4]} ${niche}`
+  ];
+
+  const resultBox = document.getElementById("results");
+  resultBox.innerHTML =
+    `<h2>Your video ideas</h2>
+     <p><b>Audience:</b> ${escapeHTML(audience)} |
+     <b>Language:</b> ${escapeHTML(language)}</p>`;
+
+  ideas.slice(0, 3).forEach((idea, index) => {
+    resultBox.innerHTML +=
+      `<div class="idea"><b>Idea ${index + 1}:</b> ${idea}</div>`;
+  });
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+  });
+}
+</script>
+</body>
+</html>
